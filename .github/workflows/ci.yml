@@ -82,9 +82,14 @@ jobs:
 
   # The matrix release.yml publishes from. "publish win-x64" is a required check
   # on main, so the rendered name has to keep spelling itself that way.
+  #
+  # Deliberately not `needs: build`: that waits on every leg of the matrix, and
+  # GitHub cancels a job it cannot place on a runner after 15 minutes, so a
+  # macOS shortage stopped the required win-x64 check from ever starting. These
+  # two gate different things anyway - build runs the tests, publish links the
+  # binaries - and publish compiles from source rather than build's output.
   publish:
     name: publish ${{ matrix.runtime }}
-    needs: build
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -109,8 +114,8 @@ jobs:
         with:
           global-json-file: global.json
 
-      # Same cache and the same key as the build job, so this one reads what that
-      # one already wrote in the same run rather than restoring from scratch.
+      # Same key as the build job, so whichever gets there first warms the cache
+      # for the other.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
