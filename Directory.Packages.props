@@ -5,26 +5,24 @@
   </PropertyGroup>
 
   <ItemGroup Label="Microsoft Extensions">
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.11.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup Label="Cli">
     <!-- System.CommandLine rather than Spectre.Console.Cli: the latter is
          explicitly documented as neither trimmable nor AOT appropriate.
          Spectre.Console itself is used for rendering only. -->
-    <PackageVersion Include="System.CommandLine" Version="2.0.13" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
     <PackageVersion Include="Spectre.Console" Version="0.57.2" />
   </ItemGroup>
 
   <ItemGroup Label="Media">
     <!-- ATL is pure managed and parses containers by hand, so it survives
          trimming far better than a reflection driven tagger. -->
-    <PackageVersion Include="z440.atl.core" Version="7.18.0" />
+    <PackageVersion Include="z440.atl.core" Version="8.1.0" />
   </ItemGroup>
 
   <!-- GlobalPackageReference applies to every project in the repo without any
@@ -32,8 +30,8 @@
        and runtime assets, which is exactly what an analyzer wants, so none of
        that has to be spelled out per reference. -->
   <ItemGroup Label="Analyzers">
-    <GlobalPackageReference Include="Roslynator.Analyzers" Version="5.0.1" />
-    <GlobalPackageReference Include="Roslynator.Formatting.Analyzers" Version="5.0.1" />
+    <GlobalPackageReference Include="Roslynator.Analyzers" Version="5.1.0" />
+    <GlobalPackageReference Include="Roslynator.Formatting.Analyzers" Version="5.1.0" />
   </ItemGroup>
 
   <!-- Derives the version from the nearest git tag, so there is exactly one
@@ -44,11 +42,11 @@
   </ItemGroup>
 
   <ItemGroup Label="Docs">
-    <PackageVersion Include="MarkdownSnippets.MsBuild" Version="28.5.1" />
+    <PackageVersion Include="MarkdownSnippets.MsBuild" Version="31.0.0" />
   </ItemGroup>
 
   <ItemGroup Label="Testing">
-    <PackageVersion Include="TUnit" Version="1.74.0" />
+    <PackageVersion Include="TUnit" Version="1.95.10" />
     <PackageVersion Include="Moq" Version="4.21.0" />
     <PackageVersion Include="Bogus" Version="35.6.5" />
 
